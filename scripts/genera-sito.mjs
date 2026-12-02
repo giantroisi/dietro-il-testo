@@ -411,6 +411,7 @@ const ATTR_PULSANTE_TEMA = /(<button class="tema" type="button") data-(?:cambia-
 const ATTR_ESITI_RICERCA = /(<div class="esiti" hidden data-esiti) role="[^"]+" aria-label="[^"]+"/g;
 const TOTALI_PIEDE = /(<\/strong>\s*— )\d+ canzoni, \d+ artisti\./;
 const GANCI_CORRELATI = /(<span class="gancio">)[\s\S]*?(<\/span>)/g;
+const RIMANDI_EDITORIALI = /<a data-rimando-editoriale href="https:\/\/[^"]*" target="_blank" rel="noopener">([^<]+)<\/a>/g;
 const normalizzaPerimetro = (html) => html
   .replace(RIGA_REVISIONE, '')
   .replace(RIGA_DATA_MODIFICA, '')
@@ -420,7 +421,12 @@ const normalizzaPerimetro = (html) => html
   .replace(ATTR_ESITI_RICERCA, '$1')
   .replace(TOTALI_PIEDE, '$1{totali}')
   .replace(/^[ \t]+$/gm, '');
-const normalizza = html => normalizzaPerimetro(html).replace(GANCI_CORRELATI, '$1{anteprima}$2');
+// Rendere cliccabile un titolo senza cambiarne le parole non riscrive la data
+// editoriale. Il gate di perimetro usa invece normalizzaPerimetro e continua a
+// contare la pagina fra quelle modificate dal lotto.
+const normalizza = html => normalizzaPerimetro(html)
+  .replace(GANCI_CORRELATI, '$1{anteprima}$2')
+  .replace(RIMANDI_EDITORIALI, '$1');
 const argLotto = process.argv.indexOf('--lotto');
 if (process.argv.some(a => a.startsWith('--impatto-atteso'))) throw new Error('Deroga quantitativa non ammessa: dichiarare un lotto entro il limite ordinario');
 if (argLotto >= 0 && (!process.argv[argLotto + 1] || process.argv[argLotto + 1].startsWith('--'))) throw new Error('--lotto richiede un file JSON');

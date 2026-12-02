@@ -7,6 +7,22 @@ export const COLLEGAMENTI_CONTESTUALI = JSON.parse(readFileSync(
   new URL('../../dati/collegamenti-contestuali.json', import.meta.url), 'utf8'
 ));
 
+export function urlEditorialeEsterna(valore, slug = 'collegamento editoriale') {
+  if (typeof valore !== 'string' || !valore.startsWith('https://')) {
+    throw new Error(`${slug}: URL editoriale esterno non valido`);
+  }
+  let url;
+  try {
+    url = new URL(valore);
+  } catch {
+    throw new Error(`${slug}: URL editoriale esterno non valido`);
+  }
+  if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) {
+    throw new Error(`${slug}: URL editoriale esterno non valido`);
+  }
+  return url.href;
+}
+
 export function collegamentiContestuali(c, canzoniPerSlug, radice) {
   const scelta = COLLEGAMENTI_CONTESTUALI[c.slug];
   if (!scelta) return '';
@@ -42,16 +58,27 @@ export function collegamentoNelTesto(c, testo, indice, canzoniPerSlug, radice) {
   const scelta = COLLEGAMENTI_CONTESTUALI[c.slug];
   const dato = scelta?.nelTesto;
   if (!dato) return esc(testo);
+  const esterno = dato.urlEsterna !== undefined;
+  const urlEsterna = esterno ? urlEditorialeEsterna(dato.urlEsterna, c.slug) : null;
   const destinazione = canzoniPerSlug.get(scelta.destinazioni?.[0]);
   if (scelta.artistaSlug !== c.artistaSlug || scelta.destinazioni?.length !== 1 ||
       !Number.isInteger(dato.paragrafo) || dato.paragrafo < 0 || dato.paragrafo >= c.corpo.length ||
       !destinazione || destinazione.slug === c.slug ||
       destinazione.artistaSlug !== dato.artistaDestinazioneSlug ||
       dato.anchor !== destinazione.titolo || c.naturaCorpo?.length) {
-    throw new Error(`${c.slug}: collegamento nel testo non coerente`);
+    if (!esterno) throw new Error(`${c.slug}: collegamento nel testo non coerente`);
+  }
+  if (esterno && (scelta.artistaSlug !== c.artistaSlug || scelta.destinazioni !== undefined ||
+      typeof dato.anchor !== 'string' || !dato.anchor || dato.artistaDestinazioneSlug !== undefined ||
+      c.naturaCorpo?.length ||
+      !Number.isInteger(dato.paragrafo) || dato.paragrafo < 0 || dato.paragrafo >= c.corpo.length)) {
+    throw new Error(`${c.slug}: collegamento editoriale esterno non coerente`);
   }
   if (indice !== dato.paragrafo) return esc(testo);
   const parti = testo.split(dato.anchor);
   if (parti.length !== 2) throw new Error(`${c.slug}: titolo nel paragrafo assente o ambiguo`);
+  if (esterno) {
+    return `${esc(parti[0])}<a data-rimando-editoriale href="${esc(urlEsterna)}" target="_blank" rel="noopener">${esc(dato.anchor)}</a>${esc(parti[1])}`;
+  }
   return `${esc(parti[0])}<a href="${radice}canzone/${esc(destinazione.slug)}/">${esc(dato.anchor)}</a>${esc(parti[1])}`;
 }
