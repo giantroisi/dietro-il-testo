@@ -1,0 +1,20 @@
+{
+  "versione": 2,
+  "id": "pilota-uprising-1984-2026-12-01",
+  "contenuti": {
+    "versione": 1,
+    "pagine": [
+      "/canzone/uprising/"
+    ],
+    "cartoline": []
+  },
+  "files": {
+    "dati/collegamenti-contestuali.json": "8088125ac1657c303acc107ee039125eba680c6ca73f8dd7fcc372cdee381ed1"
+  },
+  "strutturali": {},
+  "promozione": {
+    "files": {
+      "canzone/uprising/index.html": "e51e36cfea53a808b9c1d4a8e7600dfc69f4a361034d3abc72e18739e16c96aa"
+    }
+  }
+}
