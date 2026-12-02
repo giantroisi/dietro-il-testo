@@ -59,5 +59,13 @@
       "anchor": "The Sound of Silence",
       "artistaDestinazioneSlug": "simon-garfunkel"
     }
+  },
+  "uprising": {
+    "artistaSlug": "muse",
+    "nelTesto": {
+      "paragrafo": 1,
+      "anchor": "1984",
+      "urlEsterna": "https://sottolineature.it/opere/george-orwell-1984/"
+    }
   }
 }
