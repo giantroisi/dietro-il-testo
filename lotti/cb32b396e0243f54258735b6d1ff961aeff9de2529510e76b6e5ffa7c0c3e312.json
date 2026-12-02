@@ -1,0 +1,22 @@
+{
+  "versione": 2,
+  "id": "rimandi-editoriali-https-2026-12-01",
+  "contenuti": {
+    "versione": 1,
+    "pagine": [],
+    "cartoline": []
+  },
+  "files": {
+    "scripts/check-collegamenti-contestuali.mjs": "551161c238ea6de3d756658bc9c734f5c1ff84f55202a90872984305e4b6d9d6",
+    "scripts/genera-sito.mjs": "44558ffa573e1ee9ad57298b672f5d4a8597d57c9a47bb2e248780030d854083",
+    "scripts/genera/collegamenti-contestuali.mjs": "f5de9504e4052a368894ee3f5c901603470979b10f83a9607f43e812ad98116a"
+  },
+  "strutturali": {
+    "scripts/check-collegamenti-contestuali.mjs": "551161c238ea6de3d756658bc9c734f5c1ff84f55202a90872984305e4b6d9d6",
+    "scripts/genera-sito.mjs": "44558ffa573e1ee9ad57298b672f5d4a8597d57c9a47bb2e248780030d854083",
+    "scripts/genera/collegamenti-contestuali.mjs": "f5de9504e4052a368894ee3f5c901603470979b10f83a9607f43e812ad98116a"
+  },
+  "promozione": {
+    "files": {}
+  }
+}
