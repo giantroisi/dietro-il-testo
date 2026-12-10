@@ -1,0 +1,20 @@
+{
+  "versione": 2,
+  "id": "pilota-sympathy-bulgakov-2026-12-10",
+  "contenuti": {
+    "versione": 1,
+    "pagine": [
+      "/canzone/sympathy-for-the-devil/"
+    ],
+    "cartoline": []
+  },
+  "files": {
+    "dati/collegamenti-contestuali.json": "87d2ac5c266001bafa58bea2464cd5668cd2bfcef7c7f1ef69d4ad9e81fc32d1"
+  },
+  "strutturali": {},
+  "promozione": {
+    "files": {
+      "canzone/sympathy-for-the-devil/index.html": "f1610423dee513dc6ba271aa39489da05d370fc0eba6e0643a3dcee5f52c2c4d"
+    }
+  }
+}

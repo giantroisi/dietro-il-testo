@@ -1,0 +1,12 @@
+{
+  "payload": {
+    "versione": 1,
+    "parent": "72f66c5d5824b94e6dd6b86bec1f3c22fb061af9",
+    "manifesto": "465e3c8fd26e6036e785ca7f2b62777b2c71e4379407a779c659d1e275e5b8ee",
+    "azioni": [
+      "build",
+      "promuovi"
+    ]
+  },
+  "firma": "AbxHUgaVV+aer3e0aQxOt72GgH3QuKWYYAzeyRGLhqcw/mBAB50rwpcH805lr32B6RTKAwtf2pJmW/f20t6QBw=="
+}
