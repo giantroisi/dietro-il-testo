@@ -1222,7 +1222,13 @@ export function paginaAlbum(al, ctx) {
           ? `<figure class="momento"><span class="etichetta">Cosa raffigura</span><p>${esc(al.copertina)}</p></figure>`
           : `<p class="vuoto">Non risulta disponibile una spiegazione ufficiale verificabile della copertina di questo album. Quando la troveremo, la aggiungeremo con la fonte.</p>`
       }
-    </section>${amazonCompattoPerScheda(prodottoAlbum)}
+    </section>${amazonCompattoPerScheda(prodottoAlbum)}${al.lettura ? `
+
+    <section class="blocco" id="lettura-album">
+      <h2>Tre canzoni, un suono</h2>
+      <p>${esc(al.lettura.testo)}</p>
+      <p>Fonte: <a href="${esc(al.lettura.fonte)}" target="_blank" rel="noopener noreferrer">The Ringer — storia orale di Toxicity</a>.</p>
+    </section>` : ''}
 
     ${
       brani.length
