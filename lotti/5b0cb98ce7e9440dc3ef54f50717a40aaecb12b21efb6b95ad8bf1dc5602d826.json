@@ -1,0 +1,22 @@
+{
+  "versione": 2,
+  "id": "supporto-rimando-in-annotazione-2026-12-10",
+  "contenuti": {
+    "versione": 1,
+    "pagine": [],
+    "cartoline": []
+  },
+  "files": {
+    "scripts/check-collegamenti-contestuali.mjs": "91aedaf30397fa4f33374a9e67a181573ebace4b97910ae1821540b22e042334",
+    "scripts/genera/collegamenti-contestuali.mjs": "eb0cc2f4fe3b1ba8b35501c587fe28ed69e4e1f1e5a1aba330aae3d3d397ca89",
+    "scripts/genera/pagine.mjs": "cbfaeaee8157918b90cecbe261ea96fc300998077aef7bc540f3022aefc09dfa"
+  },
+  "strutturali": {
+    "scripts/check-collegamenti-contestuali.mjs": "91aedaf30397fa4f33374a9e67a181573ebace4b97910ae1821540b22e042334",
+    "scripts/genera/collegamenti-contestuali.mjs": "eb0cc2f4fe3b1ba8b35501c587fe28ed69e4e1f1e5a1aba330aae3d3d397ca89",
+    "scripts/genera/pagine.mjs": "cbfaeaee8157918b90cecbe261ea96fc300998077aef7bc540f3022aefc09dfa"
+  },
+  "promozione": {
+    "files": {}
+  }
+}
