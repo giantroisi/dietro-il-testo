@@ -1,0 +1,24 @@
+{
+  "versione": 2,
+  "id": "pilota-editoriale-toxicity-2026-12-10",
+  "contenuti": {
+    "versione": 1,
+    "pagine": [
+      "/album/system-of-a-down/toxicity/"
+    ],
+    "cartoline": []
+  },
+  "files": {
+    "dati/artisti.json": "6ddbe299871ab8f382465a41aff0b8e1576f85f0a9b7195e149bf27a1d17953a",
+    "scripts/genera/pagine.mjs": "6bbdc44f9a9710ca5b8972d8a9cf32cf2e5fa6ed7b1573215906d3f142a92748"
+  },
+  "strutturali": {
+    "scripts/genera/pagine.mjs": "6bbdc44f9a9710ca5b8972d8a9cf32cf2e5fa6ed7b1573215906d3f142a92748"
+  },
+  "promozione": {
+    "files": {
+      "album/system-of-a-down/toxicity/index.html": "f989ee07d2c8b4bc0920be9e9246b6421dc979aa2745d076e2b35d81bd490ddf",
+      "sitemap-album.xml": "bbcc39a634fcee28f44418900f88ef95fba69d7daebe2c829dcab8bf8402e9f5"
+    }
+  }
+}
