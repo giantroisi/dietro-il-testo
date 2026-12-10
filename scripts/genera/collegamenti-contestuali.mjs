@@ -2,6 +2,7 @@
 // Nessuna voce per una canzone: HTML invariato.
 import { readFileSync } from 'node:fs';
 import { esc } from './guscio.mjs';
+import { inFrasi } from './frasi.mjs';
 
 export const COLLEGAMENTI_CONTESTUALI = JSON.parse(readFileSync(
   new URL('../../dati/collegamenti-contestuali.json', import.meta.url), 'utf8'
@@ -28,7 +29,9 @@ export function collegamentiContestuali(c, canzoniPerSlug, radice) {
   if (!scelta) return '';
   if (scelta.nelTesto) {
     const i = scelta.nelTesto.paragrafo;
-    collegamentoNelTesto(c, c.corpo[i], i, canzoniPerSlug, radice);
+    const j = scelta.nelTesto.frase;
+    const testo = j === undefined ? c.corpo[i] : inFrasi(c.corpo[i])[j];
+    collegamentoNelTesto(c, testo, i, canzoniPerSlug, radice, j);
     return '';
   }
   if (scelta.artistaSlug !== c.artistaSlug || !scelta.destinazioni?.length) {
@@ -54,11 +57,12 @@ export function collegamentiContestuali(c, canzoniPerSlug, radice) {
 
 // Trasforma un titolo già presente nella prosa in un link, senza cambiare le parole.
 // Le scelte fra artisti diversi dichiarano e verificano anche l’artista destinatario.
-export function collegamentoNelTesto(c, testo, indice, canzoniPerSlug, radice) {
+export function collegamentoNelTesto(c, testo, indice, canzoniPerSlug, radice, indiceFrase) {
   const scelta = COLLEGAMENTI_CONTESTUALI[c.slug];
   const dato = scelta?.nelTesto;
   if (!dato) return esc(testo);
   const esterno = dato.urlEsterna !== undefined;
+  const annotato = dato.frase !== undefined;
   const urlEsterna = esterno ? urlEditorialeEsterna(dato.urlEsterna, c.slug) : null;
   const destinazione = canzoniPerSlug.get(scelta.destinazioni?.[0]);
   if (scelta.artistaSlug !== c.artistaSlug || scelta.destinazioni?.length !== 1 ||
@@ -70,11 +74,16 @@ export function collegamentoNelTesto(c, testo, indice, canzoniPerSlug, radice) {
   }
   if (esterno && (scelta.artistaSlug !== c.artistaSlug || scelta.destinazioni !== undefined ||
       typeof dato.anchor !== 'string' || !dato.anchor || dato.artistaDestinazioneSlug !== undefined ||
-      c.naturaCorpo?.length ||
+      (c.naturaCorpo?.length && !annotato) ||
       !Number.isInteger(dato.paragrafo) || dato.paragrafo < 0 || dato.paragrafo >= c.corpo.length)) {
     throw new Error(`${c.slug}: collegamento editoriale esterno non coerente`);
   }
-  if (indice !== dato.paragrafo) return esc(testo);
+  if (annotato && (!esterno || !Number.isInteger(dato.frase) || dato.frase < 0 ||
+      c.naturaCorpo?.[dato.paragrafo]?.[dato.frase] !== 'D' ||
+      inFrasi(c.corpo[dato.paragrafo])[dato.frase] !== testo)) {
+    throw new Error(`${c.slug}: collegamento nella dichiarazione non coerente`);
+  }
+  if (indice !== dato.paragrafo || (annotato && indiceFrase !== dato.frase)) return esc(testo);
   const parti = testo.split(dato.anchor);
   if (parti.length !== 2) throw new Error(`${c.slug}: titolo nel paragrafo assente o ambiguo`);
   if (esterno) {

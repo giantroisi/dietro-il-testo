@@ -697,9 +697,12 @@ export function paginaCanzone(c, ctx) {
         .map((f, j) => {
           const k = segni[j];
           const n = k && NATURE[k];
-          if (!n || !n.segno) return esc(f);
+          const fraseHtml = COLLEGAMENTI_CONTESTUALI[c.slug]?.nelTesto?.paragrafo === i &&
+            COLLEGAMENTI_CONTESTUALI[c.slug]?.nelTesto?.frase === j
+            ? collegamentoNelTesto(c, f, i, ctx.canzoniPerSlug, r, j) : esc(f);
+          if (!n || !n.segno) return fraseHtml;
           usaNature = true;
-          return `<span class="aff aff-${esc(k)}"><span class="aff-testo">${esc(f)}</span><span class="aff-nome"> — ${esc(n.nome)}</span></span>`;
+          return `<span class="aff aff-${esc(k)}"><span class="aff-testo">${fraseHtml}</span><span class="aff-nome"> — ${esc(n.nome)}</span></span>`;
         })
         .join(' ');
       return inserisciPercorso(`<p>${dentro}</p>`, i);

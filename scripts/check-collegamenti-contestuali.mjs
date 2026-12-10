@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { esc } from './genera/guscio.mjs';
+import { inFrasi } from './genera/frasi.mjs';
 import { COLLEGAMENTI_CONTESTUALI, collegamentiContestuali, collegamentoNelTesto, urlEditorialeEsterna } from './genera/collegamenti-contestuali.mjs';
 const root = new URL('../', import.meta.url);
 const urlPilota = 'https://sottolineature.it/opere/george-orwell-1984/';
@@ -20,8 +21,10 @@ for (const slug of Object.keys(COLLEGAMENTI_CONTESTUALI)) {
   const scelta = COLLEGAMENTI_CONTESTUALI[slug];
   if (scelta.nelTesto) {
     const i = scelta.nelTesto.paragrafo;
-    const testo = collegamentoNelTesto(c, c.corpo[i], i, bySlug, '../../');
-    assert(story?.includes(`<p>${testo}</p>`), `${slug}: collegamento assente dalla prosa`);
+    const j = scelta.nelTesto.frase;
+    const testo = j === undefined ? collegamentoNelTesto(c, c.corpo[i], i, bySlug, '../../')
+      : collegamentoNelTesto(c, inFrasi(c.corpo[i])[j], i, bySlug, '../../', j);
+    assert(story?.includes(j === undefined ? `<p>${testo}</p>` : `<span class="aff-testo">${testo}</span>`), `${slug}: collegamento assente dalla prosa`);
     assert.equal(paragraph, '', `${slug}: paragrafo duplicato`);
     if (scelta.nelTesto.urlEsterna !== undefined) {
       const urlEsterna = esc(urlEditorialeEsterna(scelta.nelTesto.urlEsterna, slug));
